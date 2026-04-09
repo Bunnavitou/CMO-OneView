@@ -1,0 +1,5 @@
+{
+  "name": "CMO Task Master",
+  "description": "A comprehensive task and marketing management platform for Chief Marketing Officers, featuring dashboard analytics, campaign tracking, and budget planning.",
+  "requestFramePermissions": ["camera"]
+}
