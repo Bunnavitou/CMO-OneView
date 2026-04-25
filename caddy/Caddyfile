@@ -1,0 +1,38 @@
+# CMO-OneView Caddyfile
+# Caddy listens on :80 (prod; requires `sudo brew services start caddy` on macOS) and :2080
+# (non-privileged dev port — works without sudo). Both share the same routing.
+# Reload:  ./scripts/caddy-reload.sh   (or `brew services reload caddy`)
+
+:80, :2080 {
+	# Web app (Vite preview serving built assets).
+	# Vite was built with base=/cmo-oneview-web/ so it already expects the prefix — don't strip.
+	handle /cmo-oneview-web/* {
+		reverse_proxy localhost:4000
+	}
+
+	# API (Express)
+	handle_path /cmo-oneview-api/* {
+		reverse_proxy localhost:4001
+	}
+
+	# Mobile dev server (Expo/Metro) — future
+	handle_path /cmo-oneview-mobile/* {
+		reverse_proxy localhost:8088
+	}
+
+	# Deploy webhook — GitHub delivers POSTs here
+	handle /deploy {
+		reverse_proxy localhost:9000
+	}
+
+	# Default: simple landing so unknown paths don't 502
+	handle {
+		respond "CMO-OneView router — try /cmo-oneview-web/, /cmo-oneview-api/health" 200
+	}
+
+	encode zstd gzip
+	log {
+		output stdout
+		format console
+	}
+}

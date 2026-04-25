@@ -1,0 +1,10 @@
+{
+  "name": "@cmo/mobile",
+  "private": true,
+  "version": "0.0.0",
+  "description": "React Native + Expo — placeholder. Run `npx create-expo-app .` here to scaffold.",
+  "scripts": {
+    "lint": "echo 'mobile not scaffolded yet'",
+    "build": "echo 'mobile not scaffolded yet'"
+  }
+}

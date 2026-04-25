@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@cmo/shared": ["../../packages/shared/src/index.ts"],
+      "@cmo/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src", "components", "lib", "vite.config.ts"]
+}
